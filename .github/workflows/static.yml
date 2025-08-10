@@ -1,0 +1,1777 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultimate Stylish Name Generator PRO</title>
+  <style>
+    /* Reset to prevent theme conflicts */
+    .name-generator-container * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    
+    .name-generator-container {
+      --primary: #00ffd5;
+      --secondary: #ff00aa;
+      --dark: #0f0f0f;
+      --darker: #080808;
+      --light: #ffffff;
+      --gray: #2a2a2a;
+      --success: #00ff88;
+      --warning: #ffcc00;
+      --danger: #ff5555;
+      
+      background: linear-gradient(145deg, var(--dark), var(--darker));
+      color: var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s;
+      margin: 20px auto;
+      max-width: 1200px;
+    }
+    
+    .name-generator-container.light-mode {
+      --dark: #f0f0f0;
+      --darker: #e0e0e0;
+      --light: #000000;
+      --gray: #d0d0d0;
+      background: linear-gradient(145deg, var(--dark), var(--darker));
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .name-generator-container header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .name-generator-container h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(0, 255, 213, 0.2);
+    }
+    
+    .name-generator-container .subtitle {
+      color: #aaa;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    
+    .name-generator-container .editor-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    @media (max-width: 768px) {
+      .name-generator-container .editor-section {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .name-generator-container .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .name-generator-container label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    
+    .name-generator-container input, 
+    .name-generator-container select, 
+    .name-generator-container textarea {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid var(--gray);
+      outline: none;
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--light);
+      transition: all 0.3s;
+    }
+    
+    .name-generator-container.light-mode input, 
+    .name-generator-container.light-mode select, 
+    .name-generator-container.light-mode textarea {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .name-generator-container input:focus, 
+    .name-generator-container select:focus, 
+    .name-generator-container textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(0, 255, 213, 0.3);
+    }
+    
+    .name-generator-container .preview-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 1.5rem;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px dashed var(--gray);
+      word-break: break-word;
+      transition: all 0.3s;
+    }
+    
+    .name-generator-container.light-mode .preview-box {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .name-generator-container .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .name-generator-container .btn {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .name-generator-container .btn-primary {
+      background: var(--primary);
+      color: #000;
+    }
+    
+    .name-generator-container .btn-primary:hover {
+      background: #00e6c0;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 255, 213, 0.4);
+    }
+    
+    .name-generator-container .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    .name-generator-container .btn-secondary:hover {
+      background: #e00090;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 0, 170, 0.4);
+    }
+    
+    .name-generator-container .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    
+    .name-generator-container .btn-outline:hover {
+      background: rgba(0, 255, 213, 0.1);
+    }
+    
+    .name-generator-container .btn-success {
+      background: var(--success);
+      color: #000;
+    }
+    
+    .name-generator-container .btn-warning {
+      background: var(--warning);
+      color: #000;
+    }
+    
+    .name-generator-container .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    
+    .name-generator-container .tab-container {
+      margin-top: 30px;
+    }
+    
+    .name-generator-container .tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    
+    .name-generator-container.light-mode .tabs {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .name-generator-container .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    
+    .name-generator-container .tab.active {
+      border-bottom-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .name-generator-container .tab-content {
+      display: none;
+    }
+    
+    .name-generator-container .tab-content.active {
+      display: block;
+    }
+    
+    .name-generator-container .categories-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .name-generator-container .category-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s;
+    }
+    
+    .name-generator-container.light-mode .category-box {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .name-generator-container .category-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      border-color: rgba(0, 255, 213, 0.3);
+    }
+    
+    .name-generator-container .category-title {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 255, 213, 0.3);
+    }
+    
+    .name-generator-container .symbols-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .name-generator-container .symbol {
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--light);
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .name-generator-container.light-mode .symbol {
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--dark);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .name-generator-container .symbol:hover {
+      background: var(--primary);
+      color: #000;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 255, 213, 0.3);
+      border-color: transparent;
+    }
+    
+    .name-generator-container .symbol.favorite {
+      background: var(--warning);
+      color: #000;
+    }
+    
+    .name-generator-container .ai-styles-container {
+      margin-top: 30px;
+    }
+    
+    .name-generator-container .ai-styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .name-generator-container .ai-style-card {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .name-generator-container.light-mode .ai-style-card {
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .name-generator-container .ai-style-card:hover {
+      background: rgba(0, 255, 213, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .name-generator-container .ai-style-name {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    
+    .name-generator-container .ai-style-example {
+      font-size: 1.1rem;
+      word-break: break-word;
+    }
+    
+    /* Font Styles */
+    .name-generator-container .font-styles-container {
+      margin-top: 30px;
+    }
+    
+    .name-generator-container .font-styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .name-generator-container .font-style-card {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+      text-align: center;
+    }
+    
+    .name-generator-container.light-mode .font-style-card {
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .name-generator-container .font-style-card:hover {
+      background: rgba(0, 255, 213, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .name-generator-container .font-style-name {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+    
+    /* History Section */
+    .name-generator-container .history-container {
+      margin-top: 30px;
+    }
+    
+    .name-generator-container .history-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .name-generator-container .history-item {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .name-generator-container.light-mode .history-item {
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .name-generator-container .history-item:hover {
+      background: rgba(0, 255, 213, 0.1);
+      border-color: var(--primary);
+    }
+    
+    .name-generator-container .history-item .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    
+    /* Theme Toggle */
+    .name-generator-container .theme-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border: none;
+      color: var(--light);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .name-generator-container.light-mode .theme-toggle {
+      background: rgba(255, 255, 255, 0.3);
+      color: var(--dark);
+    }
+    
+    .name-generator-container .theme-toggle:hover {
+      background: var(--primary);
+      color: #000;
+    }
+    
+    /* Character Counter */
+    .name-generator-container .char-counter {
+      position: absolute;
+      right: 10px;
+      top: 40px;
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+    
+    .name-generator-container .char-counter.warning {
+      color: var(--warning);
+    }
+    
+    .name-generator-container .char-counter.danger {
+      color: var(--danger);
+    }
+    
+    /* Multiple Generation */
+    .name-generator-container .multiple-results {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .name-generator-container .result-item {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .name-generator-container.light-mode .result-item {
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .name-generator-container .result-item:hover {
+      background: rgba(0, 255, 213, 0.1);
+      border-color: var(--primary);
+    }
+    
+    /* Scrollbar styling */
+    .name-generator-container ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    .name-generator-container ::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 255, 213, 0.5);
+      border-radius: 10px;
+    }
+    
+    .name-generator-container ::-webkit-scrollbar-track {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .name-generator-container.light-mode ::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 200, 180, 0.5);
+    }
+    
+    .name-generator-container.light-mode ::-webkit-scrollbar-track {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Tooltip */
+    .name-generator-container .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .name-generator-container .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 120px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 0.8rem;
+    }
+    
+    .name-generator-container .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+    
+    /* Badge */
+    .name-generator-container .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+    
+    .name-generator-container .badge-primary {
+      background: var(--primary);
+      color: #000;
+    }
+    
+    .name-generator-container .badge-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    /* Alert */
+    .name-generator-container .alert {
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .name-generator-container .alert-success {
+      background: rgba(0, 255, 170, 0.2);
+      border-left: 4px solid var(--success);
+    }
+    
+    .name-generator-container .alert-warning {
+      background: rgba(255, 204, 0, 0.2);
+      border-left: 4px solid var(--warning);
+    }
+    
+    .name-generator-container .alert-danger {
+      background: rgba(255, 85, 85, 0.2);
+      border-left: 4px solid var(--danger);
+    }
+    
+    /* Toggle Switch */
+    .name-generator-container .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    
+    .name-generator-container .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .name-generator-container .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    
+    .name-generator-container .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    .name-generator-container input:checked + .slider {
+      background-color: var(--primary);
+    }
+    
+    .name-generator-container input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+  </style>
+</head>
+<body>
+  <div class="name-generator-container">
+    <header>
+      <button class="theme-toggle" id="themeToggle">🌓</button>
+      <h1>ULTIMATE STYLISH NAME GENERATOR PRO</h1>
+      <p class="subtitle">Create amazing gaming names with thousands of symbols, fonts and styles</p>
+    </header>
+    
+    <div class="alert alert-success" id="successAlert" style="display: none;">
+      <span>✓</span> <span id="successMessage"></span>
+    </div>
+    
+    <div class="alert alert-danger" id="errorAlert" style="display: none;">
+      <span>⚠</span> <span id="errorMessage"></span>
+    </div>
+    
+    <div class="editor-section">
+      <div>
+        <div class="input-group">
+          <label for="username">Your Name</label>
+          <input type="text" id="username" placeholder="Enter your name...">
+          <span class="char-counter" id="charCounter">0/20</span>
+        </div>
+        
+        <div class="input-group">
+          <label for="game">Game Style</label>
+          <select id="game">
+            <option value="all">All Games</option>
+            <option value="freefire">Free Fire</option>
+            <option value="pubg">PUBG/BGMI</option>
+            <option value="cod">Call of Duty</option>
+            <option value="fortnite">Fortnite</option>
+            <option value="valorant">Valorant</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="nameTheme">Name Theme</label>
+          <select id="nameTheme">
+            <option value="none">None</option>
+            <option value="dragon">Dragon</option>
+            <option value="ninja">Ninja</option>
+            <option value="space">Space</option>
+            <option value="royal">Royal</option>
+            <option value="shadow">Shadow</option>
+            <option value="cyber">Cyberpunk</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="namePersonality">Name Personality</label>
+          <select id="namePersonality">
+            <option value="none">None</option>
+            <option value="cool">Cool</option>
+            <option value="funny">Funny</option>
+            <option value="serious">Serious</option>
+            <option value="mysterious">Mysterious</option>
+            <option value="badass">Badass</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>
+            <input type="checkbox" id="saveHistory"> Save to history
+          </label>
+        </div>
+      </div>
+      
+      <div>
+        <label>Preview</label>
+        <div class="preview-box" id="preview">
+          Your styled name will appear here
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-primary" id="copyBtn">
+            <span>📋</span> Copy Name
+          </button>
+          <button class="btn btn-secondary" id="generateBtn">
+            <span>✨</span> AI Generate
+          </button>
+          <button class="btn btn-outline" id="generateMultipleBtn">
+            <span>🔢</span> Generate 5
+          </button>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-outline" id="shareTwitterBtn">
+            <span>🐦</span> Twitter
+          </button>
+          <button class="btn btn-outline" id="shareDiscordBtn">
+            <span>💬</span> Discord
+          </button>
+          <button class="btn btn-outline" id="shareInstagramBtn">
+            <span>📷</span> Instagram
+          </button>
+        </div>
+        
+        <div class="multiple-results" id="multipleResults">
+          <!-- Multiple results will appear here -->
+        </div>
+      </div>
+    </div>
+    
+    <div class="tab-container">
+      <div class="tabs">
+        <div class="tab active" data-tab="symbols">Symbols</div>
+        <div class="tab" data-tab="styles">Style Templates</div>
+        <div class="tab" data-tab="fonts">Font Styles</div>
+        <div class="tab" data-tab="emojis">Emojis</div>
+        <div class="tab" data-tab="egyptian">Egyptian</div>
+        <div class="tab" data-tab="special">Special</div>
+        <div class="tab" data-tab="ai">AI Styles</div>
+        <div class="tab" data-tab="history">History</div>
+      </div>
+      
+      <div class="tab-content active" id="symbols">
+        <div class="input-group">
+          <input type="text" id="symbolSearch" placeholder="Search symbols...">
+        </div>
+        
+        <div class="categories-container" id="symbolCategories">
+          <!-- Symbols will be loaded here by JavaScript -->
+        </div>
+      </div>
+      
+      <div class="tab-content" id="styles">
+        <div class="categories-container">
+          <!-- Fantasy -->
+          <div class="category-box">
+            <h3 class="category-title">✨ Fantasy</h3>
+            <div class="symbols-box">
+              <div class="symbol">꧁༒{}༒꧂</div>
+              <div class="symbol">𓆩{}𓆪</div>
+              <div class="symbol">✧{}✧</div>
+              <div class="symbol">⋆{}⋆</div>
+              <div class="symbol">☠{}☠</div>
+            </div>
+          </div>
+          
+          <!-- Warrior -->
+          <div class="category-box">
+            <h3 class="category-title">⚔️ Warrior</h3>
+            <div class="symbols-box">
+              <div class="symbol">⚔️{}⚔️</div>
+              <div class="symbol">🗡️{}🗡️</div>
+              <div class="symbol">🛡️{}🛡️</div>
+              <div class="symbol">🔪{}🔪</div>
+              <div class="symbol">🏹{}🏹</div>
+            </div>
+          </div>
+          
+          <!-- Shadow -->
+          <div class="category-box">
+            <h3 class="category-title">👻 Shadow</h3>
+            <div class="symbols-box">
+              <div class="symbol">👻{}👻</div>
+              <div class="symbol">🖤{}🖤</div>
+              <div class="symbol">🗝️{}🗝️</div>
+              <div class="symbol">⛧{}⛧</div>
+              <div class="symbol">⚰️{}⚰️</div>
+            </div>
+          </div>
+          
+          <!-- Free Fire -->
+          <div class="category-box">
+            <h3 class="category-title">🔥 Free Fire</h3>
+            <div class="symbols-box">
+              <div class="symbol">🔥{}🔥</div>
+              <div class="symbol">💀{}💀</div>
+              <div class="symbol">👑{}👑</div>
+              <div class="symbol">⚡{}⚡</div>
+              <div class="symbol">🎮{}🎮</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="fonts">
+        <div class="font-styles-container">
+          <div class="input-group">
+            <input type="text" id="fontSearch" placeholder="Search font styles...">
+          </div>
+          
+          <div class="font-styles-grid" id="fontStylesGrid">
+            <!-- Font styles will be loaded here by JavaScript -->
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="emojis">
+        <div class="categories-container">
+          <!-- Faces -->
+          <div class="category-box">
+            <h3 class="category-title">😀 Faces</h3>
+            <div class="symbols-box">
+              <div class="symbol">😎</div>
+              <div class="symbol">👻</div>
+              <div class="symbol">💀</div>
+              <div class="symbol">👑</div>
+              <div class="symbol">🤴</div>
+              <div class="symbol">🧛</div>
+              <div class="symbol">🧟</div>
+              <div class="symbol">👽</div>
+              <div class="symbol">🤖</div>
+              <div class="symbol">👹</div>
+              <div class="symbol">👺</div>
+              <div class="symbol">🤡</div>
+            </div>
+          </div>
+          
+          <!-- Objects -->
+          <div class="category-box">
+            <h3 class="category-title">🛠️ Objects</h3>
+            <div class="symbols-box">
+              <div class="symbol">⚔️</div>
+              <div class="symbol">🛡️</div>
+              <div class="symbol">🔫</div>
+              <div class="symbol">💣</div>
+              <div class="symbol">🔪</div>
+              <div class="symbol">🏹</div>
+              <div class="symbol">🧨</div>
+              <div class="symbol">💥</div>
+              <div class="symbol">⚡</div>
+              <div class="symbol">🔥</div>
+              <div class="symbol">❄️</div>
+              <div class="symbol">☠️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="egyptian">
+        <div class="categories-container">
+          <!-- Egyptian Hieroglyphs -->
+          <div class="category-box">
+            <h3 class="category-title">𓃭 Egyptian</h3>
+            <div class="symbols-box">
+              <div class="symbol">𓆩</div>
+              <div class="symbol">𓆪</div>
+              <div class="symbol">𓂀</div>
+              <div class="symbol">𓃠</div>
+              <div class="symbol">𓅓</div>
+              <div class="symbol">𓇼</div>
+              <div class="symbol">𓋹</div>
+              <div class="symbol">𓊃</div>
+              <div class="symbol">𓂸</div>
+              <div class="symbol">𓆣</div>
+              <div class="symbol">𓇋</div>
+              <div class="symbol">𓉔</div>
+            </div>
+          </div>
+          
+          <!-- Egyptian Combinations -->
+          <div class="category-box">
+            <h3 class="category-title">𓂀 Combos</h3>
+            <div class="symbols-box">
+              <div class="symbol">𓆩𓆪</div>
+              <div class="symbol">𓂀𓂀</div>
+              <div class="symbol">𓇼𓇼</div>
+              <div class="symbol">𓆡𓆡</div>
+              <div class="symbol">𓄿𓄿</div>
+              <div class="symbol">𓂻</div>
+              <div class="symbol">𓃰</div>
+              <div class="symbol">𓃟</div>
+              <div class="symbol">𓋼</div>
+              <div class="symbol">𓇋𓇋</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="special">
+        <div class="categories-container">
+          <!-- Special Characters -->
+          <div class="category-box">
+            <h3 class="category-title">⫷ Special</h3>
+            <div class="symbols-box">
+              <div class="symbol">⫷</div>
+              <div class="symbol">⫸</div>
+              <div class="symbol">⫹</div>
+              <div class="symbol">⫺</div>
+              <div class="symbol">⫻</div>
+              <div class="symbol">⫼</div>
+              <div class="symbol">⫽</div>
+              <div class="symbol">⫾</div>
+              <div class="symbol">⫿</div>
+              <div class="symbol">⬀</div>
+              <div class="symbol">⬁</div>
+              <div class="symbol">⬂</div>
+            </div>
+          </div>
+          
+          <!-- Rare Symbols -->
+          <div class="category-box">
+            <h3 class="category-title">𖤐 Rare</h3>
+            <div class="symbols-box">
+              <div class="symbol">𖤐</div>
+              <div class="symbol">𖣘</div>
+              <div class="symbol">𖣔</div>
+              <div class="symbol">𖠌</div>
+              <div class="symbol">𖠋</div>
+              <div class="symbol">𖠂</div>
+              <div class="symbol">𖣘</div>
+              <div class="symbol">𖤍</div>
+              <div class="symbol">𖤣</div>
+              <div class="symbol">𖣘𖣗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="ai">
+        <div class="ai-styles-container">
+          <p>Let our AI generate unique styles based on your name and preferences:</p>
+          
+          <div class="btn-group" style="margin-top: 15px;">
+            <button class="btn btn-outline" id="generateSimple">Simple</button>
+            <button class="btn btn-outline" id="generateCool">Cool</button>
+            <button class="btn btn-outline" id="generatePro">Pro Gamer</button>
+            <button class="btn btn-outline" id="generateUnique">Unique</button>
+            <button class="btn btn-outline" id="generateTheme">Theme Based</button>
+          </div>
+          
+          <div class="ai-styles-grid" id="aiStylesGrid">
+            <!-- AI styles will be generated here -->
+          </div>
+        </div>
+      </div>
+      
+      <div class="tab-content" id="history">
+        <div class="history-container">
+          <div class="btn-group">
+            <button class="btn btn-outline" id="clearHistory">Clear History</button>
+            <button class="btn btn-outline" id="exportHistory">Export History</button>
+          </div>
+          
+          <div class="history-list" id="historyList">
+            <!-- History items will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DOM Elements
+    const usernameInput = document.getElementById('username');
+    const gameSelect = document.getElementById('game');
+    const nameThemeSelect = document.getElementById('nameTheme');
+    const namePersonalitySelect = document.getElementById('namePersonality');
+    const saveHistoryCheckbox = document.getElementById('saveHistory');
+    const preview = document.getElementById('preview');
+    const copyBtn = document.getElementById('copyBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const generateMultipleBtn = document.getElementById('generateMultipleBtn');
+    const shareTwitterBtn = document.getElementById('shareTwitterBtn');
+    const shareDiscordBtn = document.getElementById('shareDiscordBtn');
+    const shareInstagramBtn = document.getElementById('shareInstagramBtn');
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const symbolSearch = document.getElementById('symbolSearch');
+    const fontSearch = document.getElementById('fontSearch');
+    const symbolCategories = document.getElementById('symbolCategories');
+    const fontStylesGrid = document.getElementById('fontStylesGrid');
+    const generateSimpleBtn = document.getElementById('generateSimple');
+    const generateCoolBtn = document.getElementById('generateCool');
+    const generateProBtn = document.getElementById('generatePro');
+    const generateUniqueBtn = document.getElementById('generateUnique');
+    const generateThemeBtn = document.getElementById('generateTheme');
+    const aiStylesGrid = document.getElementById('aiStylesGrid');
+    const clearHistoryBtn = document.getElementById('clearHistory');
+    const exportHistoryBtn = document.getElementById('exportHistory');
+    const historyList = document.getElementById('historyList');
+    const themeToggle = document.getElementById('themeToggle');
+    const charCounter = document.getElementById('charCounter');
+    const multipleResults = document.getElementById('multipleResults');
+    const successAlert = document.getElementById('successAlert');
+    const errorAlert = document.getElementById('errorAlert');
+    const successMessage = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('errorMessage');
+
+    // State
+    let currentSymbols = [];
+    let currentFonts = [];
+    let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+    let history = JSON.parse(localStorage.getItem('history')) || [];
+
+    // Symbol categories data
+    const symbolsData = [
+      {
+        category: "Popular",
+        symbols: ["★", "☆", "✦", "✧", "✪", "✫", "✯", "✰", "⚝", "⚡", "☠", "☣", "☢", "☯", "♛", "♚", "♕", "♔"]
+      },
+      {
+        category: "Brackets",
+        symbols: ["【】", "〖〗", "〘〙", "〚〛", "⦑⦒", "⦗⦘", "⧼⧽", "⌈⌉", "⌊⌋", "❪❫", "❬❭", "❮❯", "❰❱", "❲❳", "❴❵", "⸦⸧", "⸨⸩"]
+      },
+      {
+        category: "Stars",
+        symbols: ["⋆", "⋇", "⋰", "⋱", "✴", "✵", "✶", "✷", "✸", "✹", "✺", "✻", "✼", "✽", "✾", "✿", "❀", "❁", "❂", "❃", "❄", "❅", "❆"]
+      },
+      {
+        category: "Hearts",
+        symbols: ["♥", "❣", "❤", "🧡", "💛", "💚", "💙", "💜", "🤎", "🖤", "🤍", "💔", "❤️‍🔥", "❤️‍🩹", "💕", "💞", "💓", "💗", "💖", "💘", "💝"]
+      },
+      {
+        category: "Arrows",
+        symbols: ["←", "↑", "→", "↓", "↔", "↕", "↖", "↗", "↘", "↙", "↚", "↛", "↜", "↝", "↞", "↟", "↠", "↡", "↢", "↣", "↤", "↥", "↦", "↧"]
+      },
+      {
+        category: "Math",
+        symbols: ["∀", "∁", "∂", "∃", "∄", "∅", "∆", "∇", "∈", "∉", "∊", "∋", "∌", "∍", "∎", "∏", "∐", "∑", "−", "∓", "∔", "∕", "∖", "∗", "∘", "∙"]
+      },
+      {
+        category: "Currency",
+        symbols: ["₳", "฿", "₵", "¢", "₡", "₢", "₠", "€", "₫", "৳", "₯", "₣", "ƒ", "₲", "₴", "₭", "₺", "₾", "ℳ", "₥", "₦", "₱", "₽", "₹", "₨", "₪", "৲", "₸", "₮", "₩", "¥", "円"]
+      },
+      {
+        category: "Chinese/Japanese",
+        symbols: ["㊊", "㊋", "㊌", "㊍", "㊎", "㊏", "㊐", "㊑", "㊒", "㊓", "㊔", "㊕", "㊖", "㊗", "㊘", "㊙", "㊚", "㊛", "㊜", "㊝", "㊞", "㊟", "㊠", "㊡", "㊢", "㊣", "㊤", "㊥", "㊦", "㊧", "㊨", "㊩", "㊪", "㊫", "㊬", "㊭", "㊮", "㊯", "㊰"]
+      },
+      {
+        category: "Zodiac",
+        symbols: ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓", "⛎"]
+      },
+      {
+        category: "Chess",
+        symbols: ["♔", "♕", "♖", "♗", "♘", "♙", "♚", "♛", "♜", "♝", "♞", "♟"]
+      },
+      {
+        category: "Music",
+        symbols: ["♩", "♪", "♫", "♬", "♭", "♮", "♯", "𝄞", "𝄡", "𝄢", "𝄪", "𝄫", "🎵", "🎶", "🎼", "🎹", "🎺", "🎻", "🥁", "🪘", "🪗", "🎷", "🎸", "🎤", "🎧"]
+      },
+      {
+        category: "Weather",
+        symbols: ["☀", "☁", "☂", "☃", "☄", "☔", "☔", "☇", "☈", "☉", "☊", "☋", "☌", "☍", "☎", "☏", "☐", "☑", "☒", "☓", "☖", "☗", "☘", "☙", "☚", "☛", "☜", "☝", "☞", "☟"]
+      }
+    ];
+
+    // Font styles data
+    const fontsData = [
+      { name: "Bold", style: "font-weight: bold" },
+      { name: "Italic", style: "font-style: italic" },
+      { name: "Underline", style: "text-decoration: underline" },
+      { name: "Strikethrough", style: "text-decoration: line-through" },
+      { name: "Small Caps", style: "font-variant: small-caps" },
+      { name: "Outline", style: "-webkit-text-stroke: 1px #fff; color: transparent" },
+      { name: "Shadow", style: "text-shadow: 2px 2px 4px rgba(0,0,0,0.5)" },
+      { name: "Glow", style: "text-shadow: 0 0 10px var(--primary)" },
+      { name: "3D", style: "text-shadow: 1px 1px 0 #999, 2px 2px 0 #888, 3px 3px 0 #777" },
+      { name: "Gradient", style: "background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent" },
+      { name: "Fancy", style: "font-family: 'Brush Script MT', cursive" },
+      { name: "Gothic", style: "font-family: 'Century Gothic', sans-serif" },
+      { name: "Retro", style: "font-family: 'Courier New', monospace; letter-spacing: 2px" },
+      { name: "Elegant", style: "font-family: 'Garamond', serif" },
+      { name: "Modern", style: "font-family: 'Arial Narrow', sans-serif; letter-spacing: 1px" },
+      { name: "Handwritten", style: "font-family: 'Comic Sans MS', cursive" }
+    ];
+
+    // AI Styles data
+    const aiStylesData = [
+      { 
+        name: "Simple", 
+        generator: (name) => {
+          const symbols = ["", "★", "☆", "✦", "✧"];
+          const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+          return `${symbol} ${name} ${symbol}`.trim();
+        }
+      },
+      { 
+        name: "Cool", 
+        generator: (name) => {
+          const prefixes = ["The", "Mr.", "Dr.", "Agent", "King", "Queen", "Lord", "Lady"];
+          const suffixes = ["X", "Pro", "HD", "YT", "OG", "VIP", "LTD", "FX"];
+          const prefix = Math.random() > 0.7 ? prefixes[Math.floor(Math.random() * prefixes.length)] + " " : "";
+          const suffix = Math.random() > 0.7 ? " " + suffixes[Math.floor(Math.random() * suffixes.length)] : "";
+          return `${prefix}${name}${suffix}`;
+        }
+      },
+      { 
+        name: "Pro Gamer", 
+        generator: (name) => {
+          const tags = ["TTV", "YT", "FB", "IG", "TW", "PRO", "GG", "OP"];
+          const symbols = ["⚡", "🔥", "💀", "👑", "🎮", "🏆"];
+          const tag = tags[Math.floor(Math.random() * tags.length)];
+          const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+          return `${symbol} ${name}_${tag} ${symbol}`;
+        }
+      },
+      { 
+        name: "Unique", 
+        generator: (name) => {
+          const styles = [
+            `⫷ ${name} ⫸`,
+            `≪ ${name} ≫`,
+            `⟪ ${name} ⟫`,
+            `《 ${name} 》`,
+            `『 ${name} 』`,
+            `【 ${name} 】`,
+            `〖 ${name} 〗`,
+            `⌈ ${name} ⌋`,
+            `⦑ ${name} ⦒`
+          ];
+          return styles[Math.floor(Math.random() * styles.length)];
+        }
+      },
+      { 
+        name: "Theme Based", 
+        generator: (name, theme) => {
+          const themes = {
+            dragon: ["🐉", "🔥", "𓆩", "𓆪", "⚔️"],
+            ninja: ["🗡️", "👤", "🥷", "⚔️", "🖤"],
+            space: ["🚀", "👽", "🪐", "🌌", "⭐"],
+            royal: ["👑", "♔", "♕", "🏰", "🎖️"],
+            shadow: ["👻", "🖤", "🗝️", "⛧", "⚰️"],
+            cyber: ["💾", "🖥️", "🔌", "📡", "⚡"]
+          };
+          
+          const selectedTheme = theme || "none";
+          if (selectedTheme === "none" || !themes[selectedTheme]) {
+            const allSymbols = Object.values(themes).flat();
+            const symbol = allSymbols[Math.floor(Math.random() * allSymbols.length)];
+            return `${symbol} ${name} ${symbol}`;
+          } else {
+            const symbols = themes[selectedTheme];
+            const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+            return `${symbol} ${name} ${symbol}`;
+          }
+        }
+      }
+    ];
+
+    // Initialize the app
+    function init() {
+      loadSymbols();
+      loadFonts();
+      loadHistory();
+      setupEventListeners();
+      updateCharCounter();
+    }
+
+    // Load symbols into the UI
+    function loadSymbols() {
+      symbolCategories.innerHTML = '';
+      currentSymbols = symbolsData;
+      
+      symbolsData.forEach(category => {
+        const categoryBox = document.createElement('div');
+        categoryBox.className = 'category-box';
+        
+        const categoryTitle = document.createElement('h3');
+        categoryTitle.className = 'category-title';
+        categoryTitle.textContent = category.category;
+        
+        const symbolsBox = document.createElement('div');
+        symbolsBox.className = 'symbols-box';
+        
+        category.symbols.forEach(symbol => {
+          const symbolEl = document.createElement('div');
+          symbolEl.className = 'symbol';
+          symbolEl.textContent = symbol;
+          symbolEl.addEventListener('click', () => applySymbol(symbol));
+          symbolsBox.appendChild(symbolEl);
+        });
+        
+        categoryBox.appendChild(categoryTitle);
+        categoryBox.appendChild(symbolsBox);
+        symbolCategories.appendChild(categoryBox);
+      });
+    }
+
+    // Load fonts into the UI
+    function loadFonts() {
+      fontStylesGrid.innerHTML = '';
+      currentFonts = fontsData;
+      
+      fontsData.forEach(font => {
+        const fontCard = document.createElement('div');
+        fontCard.className = 'font-style-card';
+        
+        const fontName = document.createElement('div');
+        fontName.className = 'font-style-name';
+        fontName.textContent = font.name;
+        
+        const fontExample = document.createElement('div');
+        fontExample.className = 'font-style-example';
+        fontExample.textContent = 'Example';
+        fontExample.style = font.style;
+        
+        fontCard.appendChild(fontName);
+        fontCard.appendChild(fontExample);
+        fontCard.addEventListener('click', () => applyFontStyle(font.style));
+        
+        fontStylesGrid.appendChild(fontCard);
+      });
+    }
+
+    // Load history from localStorage
+    function loadHistory() {
+      historyList.innerHTML = '';
+      
+      if (history.length === 0) {
+        historyList.innerHTML = '<p>No history yet. Generated names will appear here.</p>';
+        return;
+      }
+      
+      history.forEach((item, index) => {
+        const historyItem = document.createElement('div');
+        historyItem.className = 'history-item';
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.innerHTML = '×';
+        deleteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteHistoryItem(index);
+        });
+        
+        const nameEl = document.createElement('div');
+        nameEl.textContent = item;
+        
+        historyItem.appendChild(deleteBtn);
+        historyItem.appendChild(nameEl);
+        historyItem.addEventListener('click', () => {
+          preview.textContent = item;
+          showAlert('History item loaded', 'success');
+        });
+        
+        historyList.appendChild(historyItem);
+      });
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      // Input changes
+      usernameInput.addEventListener('input', updatePreview);
+      gameSelect.addEventListener('change', updatePreview);
+      nameThemeSelect.addEventListener('change', updatePreview);
+      namePersonalitySelect.addEventListener('change', updatePreview);
+      usernameInput.addEventListener('input', updateCharCounter);
+      
+      // Buttons
+      copyBtn.addEventListener('click', copyToClipboard);
+      generateBtn.addEventListener('click', generateWithAI);
+      generateMultipleBtn.addEventListener('click', generateMultipleNames);
+      shareTwitterBtn.addEventListener('click', shareToTwitter);
+      shareDiscordBtn.addEventListener('click', shareToDiscord);
+      shareInstagramBtn.addEventListener('click', shareToInstagram);
+      
+      // Tabs
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          tab.classList.add('active');
+          const tabId = tab.getAttribute('data-tab');
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
+      
+      // Search
+      symbolSearch.addEventListener('input', searchSymbols);
+      fontSearch.addEventListener('input', searchFonts);
+      
+      // AI Generation
+      generateSimpleBtn.addEventListener('click', () => generateAIStyle('simple'));
+      generateCoolBtn.addEventListener('click', () => generateAIStyle('cool'));
+      generateProBtn.addEventListener('click', () => generateAIStyle('pro'));
+      generateUniqueBtn.addEventListener('click', () => generateAIStyle('unique'));
+      generateThemeBtn.addEventListener('click', () => generateAIStyle('theme'));
+      
+      // History
+      clearHistoryBtn.addEventListener('click', clearHistory);
+      exportHistoryBtn.addEventListener('click', exportHistory);
+      
+      // Theme toggle
+      themeToggle.addEventListener('click', toggleTheme);
+    }
+
+    // Update the preview box
+    function updatePreview() {
+      let name = usernameInput.value.trim();
+      if (!name) {
+        preview.textContent = 'Your styled name will appear here';
+        return;
+      }
+      
+      // Apply game-specific styling
+      const game = gameSelect.value;
+      switch(game) {
+        case 'freefire':
+          name = `🔥 ${name} 🔥`;
+          break;
+        case 'pubg':
+          name = `⚡ ${name} ⚡`;
+          break;
+        case 'cod':
+          name = `🔫 ${name} 🔫`;
+          break;
+        case 'fortnite':
+          name = `🎮 ${name} 🎮`;
+          break;
+        case 'valorant':
+          name = `💢 ${name} 💢`;
+          break;
+      }
+      
+      // Apply theme
+      const theme = nameThemeSelect.value;
+      if (theme !== 'none') {
+        const themes = {
+          dragon: `𓆩${name}𓆪`,
+          ninja: `🗡️${name}🗡️`,
+          space: `🚀${name}🚀`,
+          royal: `👑${name}👑`,
+          shadow: `👻${name}👻`,
+          cyber: `💾${name}💾`
+        };
+        name = themes[theme] || name;
+      }
+      
+      // Apply personality
+      const personality = namePersonalitySelect.value;
+      if (personality !== 'none') {
+        const personalities = {
+          cool: `★ ${name} ★`,
+          funny: `😂 ${name} 😂`,
+          serious: `✧ ${name} ✧`,
+          mysterious: `⦑ ${name} ⦒`,
+          badass: `☠ ${name} ☠`
+        };
+        name = personalities[personality] || name;
+      }
+      
+      preview.textContent = name;
+    }
+
+    // Apply a symbol to the name
+    function applySymbol(symbol) {
+      const currentName = usernameInput.value.trim();
+      if (!currentName) {
+        showAlert('Please enter a name first', 'error');
+        return;
+      }
+      
+      usernameInput.value = `${symbol}${currentName}${symbol}`;
+      updatePreview();
+    }
+
+    // Apply a font style to the preview
+    function applyFontStyle(style) {
+      preview.style = style;
+      showAlert('Font style applied to preview', 'success');
+    }
+
+    // Copy to clipboard
+    function copyToClipboard() {
+      const text = preview.textContent;
+      if (!text || text === 'Your styled name will appear here') {
+        showAlert('Nothing to copy', 'error');
+        return;
+      }
+      
+      navigator.clipboard.writeText(text).then(() => {
+        showAlert('Copied to clipboard!', 'success');
+      }).catch(err => {
+        showAlert('Failed to copy: ' + err, 'error');
+      });
+    }
+
+    // Generate with AI
+    function generateWithAI() {
+      const name = usernameInput.value.trim();
+      if (!name) {
+        showAlert('Please enter a name first', 'error');
+        return;
+      }
+      
+      // Show loading
+      preview.textContent = 'Generating...';
+      
+      // Simulate AI generation delay
+      setTimeout(() => {
+        const style = aiStylesData[Math.floor(Math.random() * aiStylesData.length)];
+        const theme = nameThemeSelect.value;
+        const result = style.name === 'Theme Based' ? 
+          style.generator(name, theme) : 
+          style.generator(name);
+        
+        preview.textContent = result;
+        
+        if (saveHistoryCheckbox.checked) {
+          addToHistory(result);
+        }
+        
+        showAlert('AI generated name created!', 'success');
+      }, 1000);
+    }
+
+    // Generate multiple names
+    function generateMultipleNames() {
+      const name = usernameInput.value.trim();
+      if (!name) {
+        showAlert('Please enter a name first', 'error');
+        return;
+      }
+      
+      multipleResults.innerHTML = '';
+      
+      for (let i = 0; i < 5; i++) {
+        const style = aiStylesData[Math.floor(Math.random() * aiStylesData.length)];
+        const theme = nameThemeSelect.value;
+        const result = style.name === 'Theme Based' ? 
+          style.generator(name, theme) : 
+          style.generator(name);
+        
+        const resultItem = document.createElement('div');
+        resultItem.className = 'result-item';
+        resultItem.textContent = result;
+        resultItem.addEventListener('click', () => {
+          preview.textContent = result;
+          showAlert('Name selected', 'success');
+        });
+        
+        multipleResults.appendChild(resultItem);
+      }
+      
+      showAlert('Generated 5 name variations', 'success');
+    }
+
+    // Generate specific AI style
+    function generateAIStyle(type) {
+      const name = usernameInput.value.trim();
+      if (!name) {
+        showAlert('Please enter a name first', 'error');
+        return;
+      }
+      
+      let style;
+      const theme = nameThemeSelect.value;
+      
+      switch(type) {
+        case 'simple':
+          style = aiStylesData[0];
+          break;
+        case 'cool':
+          style = aiStylesData[1];
+          break;
+        case 'pro':
+          style = aiStylesData[2];
+          break;
+        case 'unique':
+          style = aiStylesData[3];
+          break;
+        case 'theme':
+          style = aiStylesData[4];
+          break;
+        default:
+          style = aiStylesData[0];
+      }
+      
+      const result = style.name === 'Theme Based' ? 
+        style.generator(name, theme) : 
+        style.generator(name);
+      
+      preview.textContent = result;
+      
+      if (saveHistoryCheckbox.checked) {
+        addToHistory(result);
+      }
+      
+      showAlert(`Generated ${style.name} style name`, 'success');
+    }
+
+    // Search symbols
+    function searchSymbols() {
+      const query = symbolSearch.value.toLowerCase();
+      if (!query) {
+        loadSymbols();
+        return;
+      }
+      
+      symbolCategories.innerHTML = '';
+      
+      const filteredCategories = symbolsData.map(category => {
+        const filteredSymbols = category.symbols.filter(symbol => 
+          symbol.toLowerCase().includes(query)
+        );
+        return { ...category, symbols: filteredSymbols };
+      }).filter(category => category.symbols.length > 0);
+      
+      currentSymbols = filteredCategories;
+      
+      if (filteredCategories.length === 0) {
+        symbolCategories.innerHTML = '<p>No symbols found matching your search</p>';
+        return;
+      }
+      
+      filteredCategories.forEach(category => {
+        const categoryBox = document.createElement('div');
+        categoryBox.className = 'category-box';
+        
+        const categoryTitle = document.createElement('h3');
+        categoryTitle.className = 'category-title';
+        categoryTitle.textContent = category.category;
+        
+        const symbolsBox = document.createElement('div');
+        symbolsBox.className = 'symbols-box';
+        
+        category.symbols.forEach(symbol => {
+          const symbolEl = document.createElement('div');
+          symbolEl.className = 'symbol';
+          symbolEl.textContent = symbol;
+          symbolEl.addEventListener('click', () => applySymbol(symbol));
+          symbolsBox.appendChild(symbolEl);
+        });
+        
+        categoryBox.appendChild(categoryTitle);
+        categoryBox.appendChild(symbolsBox);
+        symbolCategories.appendChild(categoryBox);
+      });
+    }
+
+    // Search fonts
+    function searchFonts() {
+      const query = fontSearch.value.toLowerCase();
+      if (!query) {
+        loadFonts();
+        return;
+      }
+      
+      const filteredFonts = fontsData.filter(font => 
+        font.name.toLowerCase().includes(query)
+      );
+      
+      currentFonts = filteredFonts;
+      fontStylesGrid.innerHTML = '';
+      
+      if (filteredFonts.length === 0) {
+        fontStylesGrid.innerHTML = '<p>No font styles found matching your search</p>';
+        return;
+      }
+      
+      filteredFonts.forEach(font => {
+        const fontCard = document.createElement('div');
+        fontCard.className = 'font-style-card';
+        
+        const fontName = document.createElement('div');
+        fontName.className = 'font-style-name';
+        fontName.textContent = font.name;
+        
+        const fontExample = document.createElement('div');
+        fontExample.className = 'font-style-example';
+        fontExample.textContent = 'Example';
+        fontExample.style = font.style;
+        
+        fontCard.appendChild(fontName);
+        fontCard.appendChild(fontExample);
+        fontCard.addEventListener('click', () => applyFontStyle(font.style));
+        
+        fontStylesGrid.appendChild(fontCard);
+      });
+    }
+
+    // Add to history
+    function addToHistory(name) {
+      // Avoid duplicates
+      if (history.includes(name)) return;
+      
+      history.unshift(name);
+      if (history.length > 50) {
+        history.pop();
+      }
+      
+      localStorage.setItem('history', JSON.stringify(history));
+      loadHistory();
+    }
+
+    // Delete history item
+    function deleteHistoryItem(index) {
+      history.splice(index, 1);
+      localStorage.setItem('history', JSON.stringify(history));
+      loadHistory();
+      showAlert('Deleted from history', 'success');
+    }
+
+    // Clear history
+    function clearHistory() {
+      if (history.length === 0) {
+        showAlert('History is already empty', 'error');
+        return;
+      }
+      
+      if (confirm('Are you sure you want to clear all history?')) {
+        history = [];
+        localStorage.setItem('history', JSON.stringify(history));
+        loadHistory();
+        showAlert('History cleared', 'success');
+      }
+    }
+
+    // Export history
+    function exportHistory() {
+      if (history.length === 0) {
+        showAlert('Nothing to export', 'error');
+        return;
+      }
+      
+      const blob = new Blob([history.join('\n\n')], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'stylish-names-history.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showAlert('History exported', 'success');
+    }
+
+    // Share to Twitter
+    function shareToTwitter() {
+      const text = preview.textContent;
+      if (!text || text === 'Your styled name will appear here') {
+        showAlert('Nothing to share', 'error');
+        return;
+      }
+      
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    // Share to Discord
+    function shareToDiscord() {
+      const text = preview.textContent;
+      if (!text || text === 'Your styled name will appear here') {
+        showAlert('Nothing to share', 'error');
+        return;
+      }
+      
+      showAlert('Copy the name and paste it in Discord', 'success');
+      copyToClipboard();
+    }
+
+    // Share to Instagram
+    function shareToInstagram() {
+      const text = preview.textContent;
+      if (!text || text === 'Your styled name will appear here') {
+        showAlert('Nothing to share', 'error');
+        return;
+      }
+      
+      showAlert('Copy the name and paste it in Instagram', 'success');
+      copyToClipboard();
+    }
+
+    // Toggle theme
+    function toggleTheme() {
+      document.querySelector('.name-generator-container').classList.toggle('light-mode');
+      const isLight = document.querySelector('.name-generator-container').classList.contains('light-mode');
+      themeToggle.textContent = isLight ? '🌙' : '🌓';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+
+    // Check saved theme
+    function checkSavedTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.querySelector('.name-generator-container').classList.add('light-mode');
+        themeToggle.textContent = '🌙';
+      }
+    }
+
+    // Update character counter
+    function updateCharCounter() {
+      const count = usernameInput.value.length;
+      const max = 20;
+      charCounter.textContent = `${count}/${max}`;
+      
+      if (count > max * 0.8 && count < max) {
+        charCounter.className = 'char-counter warning';
+      } else if (count >= max) {
+        charCounter.className = 'char-counter danger';
+      } else {
+        charCounter.className = 'char-counter';
+      }
+    }
+
+    // Show alert
+    function showAlert(message, type) {
+      if (type === 'success') {
+        successMessage.textContent = message;
+        successAlert.style.display = 'flex';
+        setTimeout(() => {
+          successAlert.style.display = 'none';
+        }, 3000);
+      } else {
+        errorMessage.textContent = message;
+        errorAlert.style.display = 'flex';
+        setTimeout(() => {
+          errorAlert.style.display = 'none';
+        }, 3000);
+      }
+    }
+
+    // Initialize the app
+    checkSavedTheme();
+    init();
+  </script>
+</body>
+</html>
